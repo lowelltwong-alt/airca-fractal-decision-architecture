@@ -38,7 +38,7 @@ The root layer provides:
 - overall framing
 - citation and authorship
 - machine-readable repository metadata
-- lineage and thought-leadership positioning
+- lineage and attribution
 
 ### `docs/`
 The `docs/` folder is the main content layer and the beginning of the repository’s more fractal internal structure.
@@ -139,6 +139,22 @@ These artifacts should preserve:
 - inheritance
 - interpretation rules
 - ultimate-frame constraints where relevant
+
+## Run it
+
+```bash
+pip install -e . pytest
+pytest
+airca demo --output-dir output
+airca coherence --baseline baseline.reformed_confessional
+```
+
+`airca demo` writes a decision record as Markdown and JSON. `airca coherence`
+scores the worked ontology example in
+[`docs/fractal-ontology/`](docs/fractal-ontology/README.md) and reports where a
+set of positions is in tension with itself. The engine is deliberately small:
+ranking is a sum of criterion scores, and the coherence scorer applies four
+fixed rules to hand-assigned weights.
 
 ## Intellectual lineage
 

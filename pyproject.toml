@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "airca-core"
 version = "0.1.0"
 description = "AI-native decision architecture with machine-readable decision artifacts"
-readme = "START_HERE.md"
+readme = "README.md"
 requires-python = ">=3.10"
 authors = [
   {name = "Lowell T. Wong"}
@@ -17,7 +17,7 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent"
 ]
-dependencies = []
+dependencies = ["pyyaml>=6"]
 
 [project.scripts]
 airca = "airca.cli:main"

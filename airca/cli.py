@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from .artifacts import build_markdown_record, to_json
 from .engine import DecisionEngine
 from .models import AIRCADecision, AIRCAOption, AIRCARoleAssignment
 
+
+DEFAULT_CLUSTER_DIR = "docs/fractal-ontology/framework/first-doctrinal-cluster"
 
 EXAMPLE_DECISION = AIRCADecision(
     title="Choose architecture decision format",
@@ -50,13 +53,42 @@ EXAMPLE_DECISION = AIRCADecision(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="AIRCA decision tooling")
-    parser.add_argument("command", choices=["demo", "init"], help="Command to run")
+    parser.add_argument("command", choices=["demo", "init", "coherence"], help="Command to run")
+    parser.add_argument(
+        "--cluster-dir",
+        default=DEFAULT_CLUSTER_DIR,
+        help="Cluster directory holding assertions.yaml, assessments.yaml and coherence-map.yaml",
+    )
+    parser.add_argument(
+        "--baseline",
+        default="baseline.ecumenical_minimum",
+        help="Baseline id from assessments.yaml to score",
+    )
+    parser.add_argument(
+        "--set",
+        dest="overrides",
+        action="append",
+        default=[],
+        metavar="NODE=VALUE",
+        help="Override one activation, for example view.justification.antinomian_distortion=0.9",
+    )
     parser.add_argument(
         "--output-dir",
         default="output",
         help="Directory where generated artifacts will be written",
     )
     args = parser.parse_args()
+
+    if args.command == "coherence":
+        from .coherence import score_cluster
+
+        overrides = {}
+        for item in args.overrides:
+            node, _, value = item.partition("=")
+            overrides[node.strip()] = float(value)
+        report = score_cluster(args.cluster_dir, args.baseline, overrides)
+        print(json.dumps(report.to_dict(), indent=2))
+        return
 
     if args.command == "init":
         Path(args.output_dir).mkdir(parents=True, exist_ok=True)
