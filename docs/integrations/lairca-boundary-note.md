@@ -18,11 +18,13 @@ This repository should remain primarily focused on:
 - machine-readable artifacts for workflow and decision systems
 - cross-domain AIRCA implementation
 
-Deep doctrinal and theological implementation should live in the separate Logos repository:
+Deep doctrinal and theological implementation lives in the separate Logos family. Its front door is
+[`lowelltwong-alt/logos-governance-architecture`](https://github.com/lowelltwong-alt/logos-governance-architecture)
+(formerly `logos-fractal-theological-architecture`), whose
+[family map](https://github.com/lowelltwong-alt/logos-governance-architecture/blob/main/LOGOS_FAMILY_MAP.md)
+lists the Scripture, boundary-literature and doctrine-genealogy repos.
 
-- `lowelltwong-alt/logos-fractal-theological-architecture`
-
-Within that repo, AIRCA-derived Christian decision architecture should be developed under the **LAIRCA** layer or node.
+Within the Logos governance repo, AIRCA-derived Christian decision architecture should be developed under the **LAIRCA** layer or node.
 
 ## Practical rule
 
