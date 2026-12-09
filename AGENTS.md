@@ -15,7 +15,7 @@ Instructions for Codex, Cursor, Claude and any other AI agent working in this re
 - Write a handoff to `.ai/handoffs/<task_id>/handoff.md` for every task, so any agent in
   any tool can resume from that file alone.
 - Branch: `<agent>/<task_id>-<slug>` (for example `codex/t720-...`). Human-only work keeps
-  `feat/`, `fix/`, `docs/`.
+  the plain feat, fix and docs prefixes.
 - End each agent commit with `Agent: <agent> (<model>)` and `Task: <task_id>` trailers.
 - Pick task IDs well clear of the next free number; check open PRs and branches first.
 - Solo mode: the owner is the only contributor and may merge once checks pass.
