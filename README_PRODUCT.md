@@ -2,7 +2,7 @@
 
 AIRCA Core is the practical, developer-facing layer of the AIRCA Fractal Decision Architecture repository.
 
-## One-line pitch
+## Summary
 
 AIRCA helps humans and AI systems make structured decisions that are explainable, machine-readable, and easy to store in GitHub.
 
@@ -14,6 +14,7 @@ AIRCA Core provides:
 - machine-readable decision artifacts
 - markdown decision records
 - a CLI for generating demo artifacts
+- a coherence scorer for clusters of views, claims and typed assertions
 - example use cases for adoption
 
 ## Why it exists
@@ -27,6 +28,7 @@ AIRCA Core makes those ideas usable.
 ```bash
 pip install -e .
 airca demo --output-dir output
+airca coherence --baseline baseline.reformed_confessional
 ```
 
 ## Key files
