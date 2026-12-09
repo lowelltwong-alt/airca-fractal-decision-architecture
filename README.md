@@ -92,6 +92,12 @@ This means the operational decision architecture is understood as downstream fro
 
 LAIRCA is not a replacement for UAIRCA, but a Christian instantiation of the U-layer.
 
+The Logos side lives in the Logos family of repositories, which start at the
+[Logos front door](https://github.com/lowelltwong-alt/logos-governance-architecture) and its
+[family map](https://github.com/lowelltwong-alt/logos-governance-architecture/blob/main/LOGOS_FAMILY_MAP.md).
+This repository is registered there as a sibling: it may use reviewed Logos outputs, and it
+does not govern or change the Logos repositories.
+
 ## Fractal architecture
 
 The repository argues that the same governing logic should recur across levels.
